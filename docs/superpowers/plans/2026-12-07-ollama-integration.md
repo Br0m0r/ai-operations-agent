@@ -52,7 +52,7 @@
 - `OrderStatusArgs`, `ShippingStatusArgs`, and `SupportTicketArgs` are strict Pydantic models. Each rejects unknown fields; IDs are positive integers; ticket descriptions are 1–500 non-whitespace characters.
 - `OLLAMA_TOOLS` is a list of exactly three Ollama JSON tool schemas. No schema includes `database_path` or customer ID.
 
-- [ ] **Step 1: Write failing schema and setting tests**
+- [x] **Step 1: Write failing schema and setting tests**
 
 ```python
 import pytest
@@ -84,13 +84,13 @@ def test_settings_default_to_the_phase_one_simulation(monkeypatch):
     assert settings.ollama_model == "qwen3:8b"
 ```
 
-- [ ] **Step 2: Run tests and confirm failure because the settings and schemas do not exist**
+- [x] **Step 2: Run tests and confirm failure because the settings and schemas do not exist**
 
 Run: `python -m pytest tests/test_tool_schemas.py -q`
 
 Expected: collection fails with `ModuleNotFoundError` for `app.config`.
 
-- [ ] **Step 3: Add the minimal settings, strict Pydantic inputs, schemas, and dependency**
+- [x] **Step 3: Add the minimal settings, strict Pydantic inputs, schemas, and dependency**
 
 ```python
 from typing import Literal
@@ -104,13 +104,13 @@ class OrderStatusArgs(BaseModel):
 
 Use the same strict configuration for the shipping and ticket arguments. Strip ticket descriptions with a Pydantic field validator before checking that their length is between 1 and 500. Make `load_settings()` reject unsupported modes and non-positive or non-numeric timeouts. Add the supported Ollama Python SDK dependency to `requirements.txt`; include local defaults and no API key in `.env.example`.
 
-- [ ] **Step 4: Run schema tests and the existing Phase 1 tests**
+- [x] **Step 4: Run schema tests and the existing Phase 1 tests**
 
 Run: `python -m pytest tests/test_tool_schemas.py tests/test_tools.py tests/test_agent.py -q`
 
 Expected: all selected tests pass; no database or model is created by schema tests.
 
-- [ ] **Step 5: Commit the tested configuration and schema boundary**
+- [x] **Step 5: Commit the tested configuration and schema boundary**
 
 ```powershell
 git add app/config.py app/tool_schemas.py .env.example requirements.txt tests/test_tool_schemas.py
