@@ -132,7 +132,7 @@ git push
 - `OllamaAgent.reply(messages: list[dict], pending_tool: dict | None = None, confirmed: bool = False) -> dict` returns `response`, updated `messages`, `tool_calls`, `confirmation_required`, and `pending_tool`.
 - Each model call exposes only `OLLAMA_TOOLS`; dispatch maps the three exact schema names to their strict input models and existing functions.
 
-- [ ] **Step 1: Write fake-client tests for read tools, invalid calls, limits, and ticket confirmation**
+- [x] **Step 1: Write fake-client tests for read tools, invalid calls, limits, and ticket confirmation**
 
 ```python
 def test_valid_order_tool_call_returns_database_result(agent, fake_client):
@@ -163,25 +163,25 @@ def test_ticket_proposal_does_not_write_before_confirmation(agent, database_path
 
 Also cover an unrecognized tool name, extra fields, string order IDs, an unowned order, three allowed execution rounds, a fourth-call stop, and a successful confirmed ticket followed by a model final response.
 
-- [ ] **Step 2: Run the orchestration tests and confirm they fail because `OllamaAgent` is missing**
+- [x] **Step 2: Run the orchestration tests and confirm they fail because `OllamaAgent` is missing**
 
 Run: `python -m pytest tests/test_ollama_agent.py -q`
 
 Expected: collection fails with `ModuleNotFoundError` for `app.ollama_agent`.
 
-- [ ] **Step 3: Implement one validated model/tool round at a time**
+- [x] **Step 3: Implement one validated model/tool round at a time**
 
 Start with a deep copy of the supplied history. Call `client.chat` with `stream=False`, `model`, messages, and the fixed schemas. If the assistant has no tool calls, append its assistant text and return it. Otherwise, validate each function name and arguments, execute only the allowlisted read functions, append the assistant tool call and a JSON-serialized `role="tool"` result, and ask the model again. Count executed tools across the whole turn; stop before executing a fourth.
 
 When a valid ticket proposal appears, return its validated name and arguments as `pending_tool` and a user confirmation prompt. Do not call `create_support_ticket` in that path. On a confirmed turn, execute only the stored proposal, append the real ticket result, clear the proposal in the returned result, and request a final assistant response. Convert SDK connection, HTTP, and timeout failures to one project exception without returning raw exception text.
 
-- [ ] **Step 4: Run the Ollama-agent tests and all Phase 1 tests**
+- [x] **Step 4: Run the Ollama-agent tests and all Phase 1 tests**
 
 Run: `python -m pytest tests/test_ollama_agent.py tests/test_tool_schemas.py tests/test_tools.py tests/test_agent.py -q`
 
 Expected: all selected tests pass without importing a live Ollama process or calling a model.
 
-- [ ] **Step 5: Commit the tested orchestration layer**
+- [x] **Step 5: Commit the tested orchestration layer**
 
 ```powershell
 git add app/ollama_agent.py tests/test_ollama_agent.py
