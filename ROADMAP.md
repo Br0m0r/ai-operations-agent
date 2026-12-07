@@ -11,9 +11,11 @@
 
 ## Phase 2 — Real LLM integration
 
-- [ ] Connect the agent to local Ollama and evaluate Qwen3 8B tool calling
-- [ ] Validate model-produced tool arguments and cap execution steps
-- [ ] Add basic conversation context
+- [x] Add local Ollama SDK integration with simulation mode retained
+- [x] Validate model-produced tool arguments and cap execution at three calls
+- [x] Add bounded in-memory conversation context and confirmed ticket writes
+- [ ] Install Ollama, download Qwen3 8B, and verify a local tool-call smoke test
+- The implementation is covered by fake-client tests; the local model call and GPU backend have not been verified yet.
 
 ## Phase 3 — Policy retrieval
 

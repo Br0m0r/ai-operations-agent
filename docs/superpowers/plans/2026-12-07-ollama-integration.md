@@ -287,16 +287,19 @@ python -m uvicorn app.main:app --reload
 
 In a second terminal, POST `{"conversation_id":"smoke","message":"Where is order #1001?"}` to `http://127.0.0.1:8000/chat`. Confirm the response includes the real `get_order_status` result. Then call `ollama ps` and record whether the model is using GPU, CPU, or a mix. If the Windows driver cannot accelerate the RX 9060 XT, record that limitation and retain the working CPU result if response time is usable.
 
-- [ ] **Step 4: Finish user-facing setup documentation and roadmap state**
+- [x] **Step 4: Finish user-facing setup documentation and roadmap state**
 
-Document the tested Python and Ollama commands, one read-only example, the confirmation exchange, switching to simulation, common connection/model-not-found errors, and the observed GPU backend. Mark Phase 2 complete only if the fake-client suite and local model smoke request both pass; otherwise record the specific remaining setup issue without claiming completion.
+Document Python and Ollama setup commands, one read-only example, the confirmation exchange, switching to simulation, common connection/model-not-found errors, the current Windows GPU support caveat, and the fact that local runtime/GPU verification is still pending. Mark Phase 2 complete only if the fake-client suite and local model smoke request both pass; do not infer GPU use from the hardware model name.
 
-- [ ] **Step 5: Run final checks and publish the documentation update**
+This machine does not yet have Ollama installed. The official 1.88 GiB Windows installer transferred at approximately 130–230 KiB/s in this session, so installation and the subsequent multi-gigabyte model pull remain pending rather than delaying the verified code milestone.
 
-Run: `python -m pytest -q`, `python -m compileall -q app tests`, and `git diff --check`. Confirm `git status --ignored --short` shows the generated SQLite file and model files are ignored. Then commit and push only documentation and project code:
+- [x] **Step 5: Run final checks and publish the documentation update**
+
+Run: `python -m pytest -q`, `python -m compileall -q app tests`, and `git diff --check`. Confirm `data/technova.db` and a representative `models/example.gguf` path match `.gitignore`. Then commit and push the documentation and plan status:
 
 ```powershell
 git add README.md ROADMAP.md AGENTS.md
+git add docs/superpowers/plans/2026-12-07-ollama-integration.md
 git commit -m "docs: document local Qwen3 setup"
 git push
 ```
