@@ -1,7 +1,8 @@
 import unittest
+from contextlib import closing
 
 from app.agent import handle_message
-from app.database import initialize_database
+from app.database import get_connection, initialize_database
 
 
 class SimulatedAgentTests(unittest.TestCase):
@@ -27,13 +28,31 @@ class SimulatedAgentTests(unittest.TestCase):
         self.assertEqual(result["tool_calls"], [])
 
     def test_confirmed_ticket_request_creates_ticket(self):
+        request = "Open a support ticket for order #1001 about a damaged package"
+        proposal = handle_message(request, self.database_path)
+        result = handle_message(
+            "Yes, please",
+            self.database_path,
+            confirmed=True,
+            pending_ticket=proposal["pending_ticket"],
+        )
+
+        self.assertTrue(proposal["confirmation_required"])
+        self.assertEqual(proposal["tool_calls"], [])
+        self.assertEqual(result["tool_calls"][0]["tool"], "create_support_ticket")
+
+    def test_confirmation_flag_without_presented_proposal_does_not_create_ticket(self):
         result = handle_message(
             "Yes, create a ticket for order #1001 about a damaged package",
             self.database_path,
             confirmed=True,
         )
-        self.assertFalse(result["confirmation_required"])
-        self.assertEqual(result["tool_calls"][0]["tool"], "create_support_ticket")
+        with closing(get_connection(self.database_path)) as connection, connection:
+            ticket_count = connection.execute("SELECT COUNT(*) FROM support_tickets").fetchone()[0]
+
+        self.assertTrue(result["confirmation_required"])
+        self.assertEqual(result["tool_calls"], [])
+        self.assertEqual(ticket_count, 0)
 
 
 if __name__ == "__main__":

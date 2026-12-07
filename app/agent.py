@@ -41,19 +41,12 @@ def handle_message(
             f"order #{order_id}".lower(), f"order {order_id}".lower()
         }:
             description = "Customer requested support for this order"
-        if not confirmed:
-            return {
-                "response": f"I can open a support ticket for order #{order_id}: {description}. Do you confirm?",
-                "tool_calls": [],
-                "confirmation_required": True,
-                "pending_ticket": {"order_id": order_id, "description": description},
-            }
-        ticket = create_support_ticket(order_id, description, database_path)
-        if ticket is None:
-            return _result("I could not find that order for this customer.")
-        return _result(f"Support ticket {ticket['ticket_id']} is open for order #{ticket['order_id']}.", {
-            "tool": "create_support_ticket", "result": ticket
-        })
+        return {
+            "response": f"I can open a support ticket for order #{order_id}: {description}. Do you confirm?",
+            "tool_calls": [],
+            "confirmation_required": True,
+            "pending_ticket": {"order_id": order_id, "description": description},
+        }
 
     if order_id is not None:
         if any(word in text.lower() for word in ("shipping", "shipment", "track", "tracking")):

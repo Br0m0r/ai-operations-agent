@@ -204,7 +204,7 @@ git push
 - `AGENT_MODE=simulation` continues to use `handle_message`; `AGENT_MODE=ollama` creates a local Ollama SDK client and uses `OllamaAgent`.
 - `POST /chat` returns the existing response keys plus the same `tool_calls` and `confirmation_required` fields in either mode. A runtime failure in Ollama mode maps to HTTP 503 with a short local setup message.
 
-- [ ] **Step 1: Add failing API tests for Ollama mode, isolated context, and confirmation**
+- [x] **Step 1: Add failing API tests for Ollama mode, isolated context, and confirmation**
 
 ```python
 def test_ollama_mode_saves_pending_ticket_and_uses_stored_args(client, fake_agent, monkeypatch):
@@ -228,25 +228,25 @@ def test_ollama_mode_saves_pending_ticket_and_uses_stored_args(client, fake_agen
 
 Also assert an unrelated conversation cannot confirm the pending proposal, history retains the system prompt plus only the latest 20 messages, and an unavailable Ollama client yields HTTP 503 without leaking exception details.
 
-- [ ] **Step 2: Run the focused API tests and verify the new mode tests fail**
+- [x] **Step 2: Run the focused API tests and verify the new mode tests fail**
 
 Run: `python -m pytest tests/test_api.py -q`
 
 Expected: new Ollama-mode tests fail because `main` has no Ollama mode or per-conversation messages yet; existing simulation tests continue to pass.
 
-- [ ] **Step 3: Add mode selection and per-conversation state**
+- [x] **Step 3: Add mode selection and per-conversation state**
 
 Load settings once from the environment, make the SDK client lazily, and preserve the current deterministic route. In Ollama mode, prepend the system prompt only when building each model request, then pass the conversation's most recent 20 non-system messages. Store the returned history and pending proposal under the request's `conversation_id`. If `confirmed` is true, ignore the new message for tool arguments and pass only the saved proposal to the agent. Clear it after success or safe rejection. Do not fall back to simulation when Ollama mode fails.
 
 Map only the agent's known unavailable/timeout exceptions to a 503 response. Keep database and internal exception details in server logs, not the HTTP response.
 
-- [ ] **Step 4: Run all tests, including the HTTP confirmation flow**
+- [x] **Step 4: Run all tests, including the HTTP confirmation flow**
 
 Run: `python -m pytest -q`
 
 Expected: all tests pass, including Phase 1 behavior, fake-client tool orchestration, and Ollama-mode HTTP requests.
 
-- [ ] **Step 5: Commit and push the API integration**
+- [x] **Step 5: Commit and push the API integration**
 
 ```powershell
 git add app/main.py tests/test_api.py
