@@ -7,7 +7,7 @@
 - [x] Add order status, shipping status, and support ticket tools
 - [x] Add a deterministic agent simulation and confirmation flow
 - [x] Add initial tests and local run instructions
-- [ ] Create the public GitHub repository and push the milestone
+- [x] Create the public GitHub repository and push the milestone
 
 ## Phase 2 — Real LLM integration
 
